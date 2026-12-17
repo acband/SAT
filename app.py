@@ -168,9 +168,12 @@ elif mode == 'kris kringle':
             with open(previous_path, 'w') as f:
                 for line in previous:
                     f.write(''.join(line) + '\n')
-            generate_kk(family_path, previous_path, out_path, focus)
-            st.write(f"All possible cyclic kris kringle lists saved to '{out_path}'.")
-            st.session_state.generated = True
+            lists = generate_kk(family_path, previous_path, out_path, focus)
+            if lists is None:
+                st.write(f"No possible kris kringle given restrictions.")
+            else:
+                st.write(f"All {len(lists)} possible cyclic kris kringle lists saved to '{out_path}'.")
+                st.session_state.generated = True
     if st.session_state.generated:
         if st.button('Retrieve random list from possible'):
             kk = retrieve_random_kk()

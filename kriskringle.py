@@ -44,7 +44,7 @@ def sort_pairs(pairs: list[tuple[str,str]]) -> list[tuple[str,str]]:
 def generate_kk(family_path='kriskringle_families',
                 previous_path='kriskringle_previous',
                 out_path='kriskringle_lists',
-                focus=None) -> list[str]:
+                focus=None) -> list[list[str]] | None:
     # read in family file into separate families
     st = time()
     families = []
@@ -97,6 +97,7 @@ def generate_kk(family_path='kriskringle_families',
     # enumerate all possible solutions
     sols = []
     solve_all(clauses, [], sols)
+    if not sols: return None
 
     # reformat into names while rejecting non-cyclic solutions and writing to out file
     kk_lists = []
@@ -128,9 +129,8 @@ def generate_kk(family_path='kriskringle_families',
         for lst in kk_lists:
             f.write(', '.join(lst) + '\n')
     print(f'random list from possible:')
-    rand_lst = kk_lists[randint(0, len(kk_lists)-1)]
-    print(rand_lst)
-    return rand_lst
+    print(kk_lists[randint(0, len(kk_lists)-1)])
+    return kk_lists
 
 def retrieve_random_kk(path='kriskringle_lists') -> list[str]:
     kk_lists = []
