@@ -120,19 +120,21 @@ def render_grid_image(
     img.save(out_path)
     return out_path
 
-def solve_sudoku(grid: list[list[int]]):
-    st = time()
+def solve_sudoku(grid: list[list[int]]) -> bool:
     given = grid_to_constraints(grid)
     clauses = encode_sudoku(given)
     sol = solve(clauses, [])
-    grid = decode_solution(sol)
-    render_grid_image(grid, clues=given, out_path='sudoku_solution.png')
-    print(time() - st)
+    if sol:
+        grid = decode_solution(sol)
+        render_grid_image(grid, clues=given, out_path='sudoku_solution.png')
+        return True
+    return False
 
 # -------------------------------------------------------------
 
-with open("sudoku_input", "r") as f:
-    my_sudoku = np.loadtxt(f, delimiter=",", dtype=int)
+if __name__ == "__main__":
+    with open("sudoku_input", "r") as f:
+        my_sudoku = np.loadtxt(f, delimiter=",", dtype=int)
 
-render_grid_image(my_sudoku, out_path='sudoku_problem.png')
-solve_sudoku(my_sudoku)
+    render_grid_image(my_sudoku, out_path='sudoku_problem.png')
+    solve_sudoku(my_sudoku)

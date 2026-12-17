@@ -170,7 +170,7 @@ def peterson_clauses(k: int, noturn=False, checkfirst=False) -> tuple[dict[int, 
     print(f'clauses = {len(clauses)}')
     return x_inv, clauses
 
-def verify_peterson(var_map: dict[int, str], clauses: list[list[int]]) -> list[str] | None:
+def verify_peterson(var_map: dict[int, str], clauses: list[list[int]]) -> str:
     print('solving...')
     st = time()
     sol = solve(clauses, [])
@@ -179,8 +179,9 @@ def verify_peterson(var_map: dict[int, str], clauses: list[list[int]]) -> list[s
     k = int(list(var_map.values())[-1][2:])
     # if UNSAT, algorithm is safe
     if sol is None:
-        print(f'result: safe at t={k}')
-        return None
+        report = f'result: safe at t={k}'
+        print(report)
+        return report
     # extract variables and bugs/deadlocks for tracing
     var_lst = [var_map[x] for x in sol if x > 0]
     c0_lst, c1_lst, f0_lst, f1_lst, T_lst, bug_lst = [], [], [], [], [], []
@@ -205,20 +206,21 @@ def verify_peterson(var_map: dict[int, str], clauses: list[list[int]]) -> list[s
         elif bug[0] == 'd':
             bug = 'deadlock'
         bugs.append(f'{bug} at t={t}')
-    print(f'result: {str(bugs)[2:-2]}')
+    report = f'result: {str(bugs)[2:-2]}\n\n'
     trace_type = ['c0', 'c1', 'f0', 'f1']
     if T_lst: trace_type.append('T')
-    print(f'path ({trace_type}):')
+    report += f'path ({trace_type}):\n'
     for t in range(k+1):
         trace_state = [c0_lst[t], c1_lst[t], t in f0_lst, t in f1_lst]
         if T_lst:
             trace_state.append(int(t in T_lst))
-        print(f't={t}: {trace_state}')
-    return var_lst
+        report += f't={t}: {trace_state}\n'
+    print(report)
+    return report
 
 
 # -------------------------------------------------------------
 
-time_steps = TIME_STEPS
-my_map, my_clauses = peterson_clauses(time_steps, noturn=NO_TURN, checkfirst=CHECK_FIRST)
-verify_peterson(my_map, my_clauses)
+if __name__ == "__main__":
+    my_map, my_clauses = peterson_clauses(TIME_STEPS, noturn=NO_TURN, checkfirst=CHECK_FIRST)
+    verify_peterson(my_map, my_clauses)

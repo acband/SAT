@@ -5,6 +5,8 @@ The purpose of this project was to act as an exercise for representing SAT probl
 Three applications of the solver were chosen: a sudoku solver, a kris kringle generator, and a formal verification of Peterson's algorithm using bounded model checking.
 Overall descriptions, instructions, and notable design decisions for each application can be found in their respective main files (sudoku.py, kriskringle.py, and verification.py).
 
+The recommended way to use and customise the applications is through an integrated Streamlit applet. To use, run app.py, and paste the command from the warning into the terminal. The main files can also be ran directly.
+
 For the solver itself, I started with utilising standard DPLL search with unit propagation (UP), however, this proved inefficient for the sudoku solver, so MRV was introduced into the algorithm as a natural search heuristic for this application (one would normally focus on the cells with the least number of options at any given time when solving a sudoku by hand). A CDCL (conflict-driven clause learning) approach for the solver was considered as an extension, but since the DPLL approach proved sufficient for my applications, after learning the techniques behind the algorithm at a high level, I decided against it.
 
 Benchmark tests were conducted on each of the applications as a means of quantifying improvements to the algorithm to test for viability at each step. The time results of each application's respective example, along with 10,000 iterations of a standard 'pigeon-hole principle' (PHP) test in sat.py, are recorded in the table below for each stage of the solver progression.
